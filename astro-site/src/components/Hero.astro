@@ -1,0 +1,101 @@
+---
+---
+
+<section id="about" class="hero section">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Mechanical Engineer → Software Developer</p>
+      <h1>
+        Hi, I'm Alex — I build practical software with an <span class="highlight">engineer's eye for detail.</span>
+      </h1>
+      <p class="lede">
+        Currently a Computer Science student at the University of Florida (4.0 GPA), bringing a
+        background in mechanical engineering into software development. I care about turning
+        complex problems into clean, reliable solutions.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn btn-outline" href="/resume.pdf" target="_blank" rel="noreferrer">Download resume</a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img src="/images/personal_photo.jpg" alt="Alex De Luera" width="420" height="420" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero-copy {
+    flex: 1.2;
+  }
+
+  .eyebrow {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+
+  .highlight {
+    color: var(--color-primary);
+  }
+
+  .lede {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    max-width: 34rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-media {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-media img {
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (max-width: 720px) {
+    .hero-inner {
+      flex-direction: column-reverse;
+      text-align: center;
+    }
+
+    .lede {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-row {
+      justify-content: center;
+    }
+  }
+</style>

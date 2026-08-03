@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;0,900;1,700&display=swap");
+
+/* ---------------------------------------------------------------
+   Brand palette — carried over from the original site.
+   One primary accent (teal) used for most UI, orange reserved
+   for a small number of "highlight" moments rather than competing
+   with teal everywhere.
+----------------------------------------------------------------*/
+:root {
+  --font-family: "Roboto", system-ui, sans-serif;
+
+  --color-bg: #fcfcfc;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5b5f6b;
+
+  --color-primary: #4ac8bc; /* teal */
+  --color-primary-dark: #2f9d92;
+  --color-accent: #ff7235; /* orange — used sparingly */
+
+  --color-border: #e7e9ee;
+  --shadow-soft: 0 3px 10px rgba(139, 142, 175, 0.25);
+
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --transition: 0.25s ease;
+  --max-width: 68.75rem;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0f1115;
+  --color-surface: #171a21;
+  --color-text: #f2f3f5;
+  --color-text-muted: #a5a9b4;
+  --color-border: #2a2e38;
+  --shadow-soft: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light dark;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-muted);
+  max-width: 38rem;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  border: 2px solid var(--color-primary);
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  color: var(--color-primary-dark);
+}
+
+/* ---------------------------------------------------------------
+   Skill flip cards (React island — see SkillCard.tsx)
+----------------------------------------------------------------*/
+.skill-card {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 15rem;
+  perspective: 1200px;
+}
+
+.skill-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.skill-card.is-flipped .skill-card-inner {
+  transform: rotateY(180deg);
+}
+
+.skill-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.skill-icon {
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-front h3 {
+  margin-bottom: 0.25rem;
+}
+
+.skill-front p {
+  color: var(--color-text-muted);
+}
+
+.skill-back {
+  transform: rotateY(180deg);
+}
+
+.skill-back p {
+  line-height: 1.55;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+}

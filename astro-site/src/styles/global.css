@@ -28,15 +28,6 @@
   --max-width: 68.75rem;
 }
 
-:root[data-theme="dark"] {
-  --color-bg: #0f1115;
-  --color-surface: #171a21;
-  --color-text: #f2f3f5;
-  --color-text-muted: #a5a9b4;
-  --color-border: #2a2e38;
-  --shadow-soft: 0 3px 14px rgba(0, 0, 0, 0.45);
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -45,7 +36,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 body {

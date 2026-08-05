@@ -1,0 +1,129 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="More About Me | Alex De Luera"
+  description="More about Alex De Luera — personal background and academic journey studying Computer Science at the University of Florida."
+>
+  <section class="section about-section">
+    <div class="container">
+      <h1 class="section-title">Personal</h1>
+      <div class="about-block">
+        <img src="/images/personal_photo.jpg" alt="Alex De Luera" class="about-photo" />
+        <div class="about-copy">
+          <p>
+            With a solid foundation in mechanical engineering, I've developed strong analytical
+            and problem-solving skills through various projects, from structural analysis of
+            Pratt and Whitney engines to safety and performance validation of consumer products.
+            These experiences have deepened my appreciation for precision, attention to detail,
+            and the importance of turning complex ideas into practical solutions.
+          </p>
+          <p>
+            As industries evolve in the digital age, I've come to realize the immense potential
+            of software engineering to drive innovation and make a real difference. This inspired
+            me to pivot into the field, bringing my engineering mindset and dedication to quality
+            into coding and software development. I'm passionate about creating solutions that
+            not only meet technical requirements but also enhance user experiences.
+          </p>
+          <p>
+            Outside of work, I'm an avid runner currently training for a half marathon, enjoying
+            the year-round, training-friendly weather of South Florida. I'm also a passionate
+            traveler and have been fortunate to visit five of the seven continents, which has
+            broadened my perspective and fueled my curiosity about the world. Running and
+            traveling both inspire me to stay focused and keep growing, and I'm excited to
+            continue my journey in software engineering while connecting with others to create
+            innovative solutions.
+          </p>
+          <p>
+            I'm always eager to connect with fellow engineers, developers, and tech enthusiasts.
+            Whether you want to discuss a project, share knowledge, or simply chat about the
+            latest developments in the tech world, please feel free to reach out. Let's
+            collaborate and create something amazing together!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section alt">
+    <div class="container">
+      <h1 class="section-title">Academic</h1>
+      <div class="about-block reverse">
+        <img src="/images/academic_photo.jpg" alt="Alex De Luera" class="about-photo" />
+        <div class="about-copy">
+          <p>
+            I am currently a junior studying Computer Science at the University of Florida,
+            maintaining a 4.0 GPA. Throughout my academic journey, I have excelled in key
+            courses, including Programming Fundamentals 1 and 2, which have provided me with a
+            solid foundation in programming languages such as Python and C++, as well as a
+            strong understanding of algorithms and basic data structures. These courses have
+            sharpened my problem-solving abilities and fueled my passion for coding.
+          </p>
+          <p>
+            This upcoming semester, I will be taking courses in Data Structures and Algorithms
+            and Intro to Computer Organization, which I am excited about as they will allow me to
+            deepen my understanding of core computer science concepts. I look forward to further
+            developing my technical skills and applying them to more complex challenges.
+          </p>
+          <p>
+            As I continue to progress in my studies, I am eager to explore more advanced topics
+            and expand my knowledge in software development. I am committed to growing both
+            academically and professionally, and I am excited for the opportunities that lie
+            ahead.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-section.alt {
+    background-color: var(--color-surface);
+  }
+
+  .about-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+
+  .about-block.reverse {
+    flex-direction: row-reverse;
+  }
+
+  .about-photo {
+    flex-shrink: 0;
+    width: 16rem;
+    height: 16rem;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .about-copy p {
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .about-block,
+    .about-block.reverse {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .about-photo {
+      width: 100%;
+      max-width: 16rem;
+    }
+  }
+</style>

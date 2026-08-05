@@ -1,0 +1,26 @@
+---
+import SkillCard from "./SkillCard";
+import { skills } from "../data/skills";
+---
+
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title">My Top Skills</h2>
+    <p class="section-subtitle">
+      Click a card to see how I've actually put each skill to use.
+    </p>
+    <div class="skills-grid">
+      {skills.map((skill) => (
+        <SkillCard client:visible {...skill} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.5rem;
+  }
+</style>

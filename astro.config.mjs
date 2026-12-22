@@ -3,6 +3,6 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://alexdeluera.com",
+  site: "https://alexaronsky.com",
   integrations: [react()],
 });

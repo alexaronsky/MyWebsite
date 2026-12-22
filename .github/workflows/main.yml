@@ -29,4 +29,4 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.ftp_password }}
         local-dir: ./dist/
-        server-dir: ./alexdeluera.com/htdocs/
+        server-dir: ./alexaronsky.com/htdocs/

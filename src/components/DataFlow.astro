@@ -1,0 +1,117 @@
+---
+const steps = [
+  { name: "Images", detail: "5,000 faces" },
+  { name: "ONNX Runtime", detail: "runs the network" },
+  { name: "Clustering", detail: "groups similar images" },
+  { name: "Saved results", detail: "stores each image's path" },
+  { name: "FastAPI", detail: "serves the results" },
+  { name: "React dashboard", detail: "draws the paths" },
+];
+---
+
+<div class="flow">
+  <ol>
+    {steps.map((step) => (
+      <li>
+        <strong>{step.name}</strong>
+        <span>{step.detail}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="branch">
+    <strong>MongoDB Atlas</strong>
+    <span>stores user accounts, read through FastAPI</span>
+  </p>
+</div>
+
+<style>
+  .flow {
+    --gap: 1.5rem;
+    line-height: 1.35;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--gap);
+  }
+
+  li,
+  .branch {
+    position: relative;
+    padding: 0.8rem 0.85rem;
+    background: var(--teal-pale);
+    border-radius: 0.3rem;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 1rem;
+  }
+
+  span {
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* Arrowheads between steps */
+  li + li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--gap) / -2);
+    border: 0.4rem solid transparent;
+    border-left-color: var(--teal-deep);
+    transform: translate(-25%, -50%);
+  }
+
+  /* Sits under the FastAPI step (column 5 of 6) */
+  .branch {
+    width: calc((100% - 5 * var(--gap)) / 3 + var(--gap));
+    margin-top: var(--gap);
+    margin-left: auto;
+  }
+
+  .branch::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: calc((100% - var(--gap)) / 4);
+    width: 2px;
+    height: var(--gap);
+    background: var(--teal-deep);
+  }
+
+  @media (max-width: 60rem) {
+    ol {
+      grid-template-columns: 1fr;
+    }
+
+    .flow {
+      --gap: 1.1rem;
+      max-width: 22rem;
+    }
+
+    li + li::before {
+      top: calc(var(--gap) / -2);
+      left: 1.25rem;
+      border-color: transparent;
+      border-top-color: var(--teal-deep);
+      transform: translateY(-25%);
+    }
+
+    .branch {
+      width: auto;
+      margin-left: 1.5rem;
+    }
+
+    .branch::before {
+      display: none;
+    }
+  }
+</style>

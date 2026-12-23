@@ -1,72 +1,41 @@
 ---
+import { links } from "../data/profile";
 ---
 
 <section id="contact" class="section">
   <div class="container">
-    <h2 class="section-title">Let's Get In Touch!</h2>
-    <p class="section-subtitle">
-      Have a project, an opportunity, or just want to talk tech? My inbox is open.
+    <h2>Get in touch</h2>
+    <a class="email" href={`mailto:${links.email}`}>{links.email}</a>
+    <p>
+      <a href={links.linkedin}>LinkedIn</a>
+      <a href={links.github}>GitHub</a>
+      <a href={links.resume}>Resume</a>
     </p>
-
-    <form class="contact-form card" action="https://formspree.io/f/mnqkzqey" method="POST">
-      <div class="form-control">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="sender-name" placeholder="Enter your name" required />
-      </div>
-      <div class="form-control">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="sender-email" placeholder="Enter your email" required />
-      </div>
-      <div class="form-control">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows={6} placeholder="Enter your message" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary submit-btn">Submit</button>
-    </form>
   </div>
 </section>
 
 <style>
-  .contact-form {
-    max-width: 34rem;
-    margin: 0 auto;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .section {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    background: var(--teal);
   }
 
-  .form-control {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+  a {
+    color: var(--ink);
   }
 
-  .form-control label {
+  .email {
+    display: inline-block;
+    margin-block: 0.75rem 1.25rem;
+    font-size: clamp(1.2rem, 4.4vw, 2.1rem);
     font-weight: 700;
-    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
   }
 
-  .form-control input,
-  .form-control textarea {
-    padding: 0.75rem;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--color-border);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: inherit;
-    font-size: 0.9rem;
-  }
-
-  .form-control input:focus,
-  .form-control textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-  }
-
-  .submit-btn {
-    justify-content: center;
-    border: none;
-    cursor: pointer;
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
 </style>

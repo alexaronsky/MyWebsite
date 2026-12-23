@@ -1,0 +1,195 @@
+---
+// Draws the GatorMind cluster flow as a static SVG at build time (no client JavaScript).
+// The SVG stretches to fill its box, so text lives in HTML on top of it and never distorts.
+import { flow } from "../data/gatormind-flow";
+
+const WIDTH = 1000;
+const HEIGHT = 400;
+const GAP = 14;
+const BAR = 14;
+
+const clusters = [0, 1, 2, 3, 4];
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+
+const total = sum(flow.links[0].flat());
+const scale = (HEIGHT - GAP * (clusters.length - 1)) / total;
+const columnX = [0, (WIDTH - BAR) / 2, WIDTH - BAR];
+
+// Images in each cluster, per layer.
+const sizes = [
+  clusters.map((c) => sum(flow.links[0][c])),
+  clusters.map((c) => sum(flow.links[1][c])),
+  clusters.map((c) => sum(clusters.map((from) => flow.links[1][from][c]))),
+];
+
+const nodes = flow.order.map((order, layer) => {
+  let y = 0;
+  return order.map((cluster) => {
+    const node = { cluster, layer, y, height: sizes[layer][cluster] * scale };
+    y += node.height + GAP;
+    return node;
+  });
+});
+
+const nodeAt = (layer: number, cluster: number) =>
+  nodes[layer].find((node) => node.cluster === cluster)!;
+
+function ribbon(x0: number, y0: number, x1: number, y1: number, height: number) {
+  const mid = (x0 + x1) / 2;
+  const p = (n: number) => n.toFixed(1);
+  return (
+    `M${p(x0)} ${p(y0)}C${p(mid)} ${p(y0)} ${p(mid)} ${p(y1)} ${p(x1)} ${p(y1)}` +
+    `V${p(y1 + height)}C${p(mid)} ${p(y1 + height)} ${p(mid)} ${p(y0 + height)} ${p(x0)} ${p(y0 + height)}Z`
+  );
+}
+
+const ribbons: string[] = [];
+const traced: string[] = [];
+const tracedLabelY: number[] = []; // keeps each traced label inside the orange band
+
+flow.links.forEach((matrix, step) => {
+  const x0 = columnX[step] + BAR;
+  const x1 = columnX[step + 1];
+  const filled = clusters.map(() => 0);
+
+  for (const from of flow.order[step]) {
+    let y0 = nodeAt(step, from).y;
+    for (const to of flow.order[step + 1]) {
+      const height = matrix[from][to] * scale;
+      if (!height) continue;
+      const y1 = nodeAt(step + 1, to).y + filled[to];
+      ribbons.push(ribbon(x0, y0, x1, y1, height));
+
+      if (flow.traced.path[step] === from && flow.traced.path[step + 1] === to) {
+        const part = flow.traced.images * scale;
+        traced.push(ribbon(x0, y0 + height - part, x1, y1 + height - part, part));
+        tracedLabelY[step] = y0 + height - part / 2;
+        tracedLabelY[step + 1] = y1 + height - part / 2;
+      }
+      y0 += height;
+      filled[to] += height;
+    }
+  }
+});
+
+const isTraced = (layer: number, cluster: number) => flow.traced.path[layer] === cluster;
+const labelY = (node: { layer: number; cluster: number; y: number; height: number }) =>
+  isTraced(node.layer, node.cluster) ? tracedLabelY[node.layer] : node.y + node.height / 2;
+const tracedCount = flow.traced.images.toLocaleString("en-US");
+const totalCount = total.toLocaleString("en-US");
+---
+
+<figure>
+  <div class="layers" aria-hidden="true">
+    {flow.layers.map((layer) => <span>{layer.label} <small>{layer.name}</small></span>)}
+  </div>
+  <div class="chart">
+    <svg
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={`Flow chart of ${totalCount} images moving through five clusters at each of three neural network layers. The most common route, taken by ${tracedCount} images, is highlighted.`}
+    >
+      <g class="ribbons">{ribbons.map((d) => <path d={d} />)}</g>
+      <g class="traced">{traced.map((d) => <path d={d} />)}</g>
+      {nodes.flat().map((node) => (
+        <rect
+          class:list={["bar", { on: isTraced(node.layer, node.cluster) }]}
+          x={columnX[node.layer]}
+          y={node.y.toFixed(1)}
+          width={BAR}
+          height={node.height.toFixed(1)}
+        />
+      ))}
+    </svg>
+    <div aria-hidden="true">
+      {nodes.flat().map((node) => (
+        <span
+          class:list={["label", `in-${node.layer}`, { on: isTraced(node.layer, node.cluster) }]}
+          style={`top:${((labelY(node) / HEIGHT) * 100).toFixed(2)}%`}
+        >
+          C{node.cluster}
+        </span>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    <strong>{tracedCount} of {totalCount} images share the orange route</strong>, the most common of
+    all. Each bar is a cluster of images the network treats alike, and each band shows where those
+    images go in the next layer. Redrawn from the project's saved results.
+  </figcaption>
+</figure>
+
+<style>
+  .layers {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+
+  .layers small {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .chart {
+    position: relative;
+    height: clamp(19rem, 44vw, 29rem);
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ribbons {
+    fill: var(--teal);
+    fill-opacity: 0.38;
+  }
+
+  .traced {
+    fill: var(--orange);
+  }
+
+  .bar {
+    fill: var(--teal-deep);
+  }
+
+  .label {
+    position: absolute;
+    transform: translateY(-50%);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .label.on {
+    font-weight: 800;
+  }
+
+  .in-0 {
+    left: calc(1.4% + 0.5rem);
+  }
+
+  .in-1 {
+    left: calc(50.7% + 0.5rem);
+  }
+
+  .in-2 {
+    right: calc(1.4% + 0.5rem);
+  }
+
+  figcaption {
+    max-width: 44rem;
+    margin-top: 1rem;
+    font-size: 0.975rem;
+    color: var(--ink-soft);
+  }
+
+  figcaption strong {
+    color: var(--ink);
+  }
+</style>

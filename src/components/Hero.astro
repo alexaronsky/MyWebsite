@@ -1,101 +1,136 @@
 ---
+import { Image } from "astro:assets";
+import photo from "../assets/alex-aronsky.jpg";
+import { links, proof } from "../data/profile";
 ---
 
-<section id="about" class="hero section">
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow">Mechanical Engineer → Software Developer</p>
-      <h1>
-        Hi, I'm Alex — I build practical software with an <span class="highlight">engineer's eye for detail.</span>
-      </h1>
-      <p class="lede">
-        Currently a Computer Science student at the University of Florida (4.0 GPA), bringing a
-        background in mechanical engineering into software development. I care about turning
-        complex problems into clean, reliable solutions.
+<section class="hero">
+  <div class="container inner">
+    <div class="copy">
+      <p class="role">Software Engineer | M.S. Computer Science candidate, UT Austin</p>
+      <h1>I build software for complex, <span>high-accountability</span> systems.</h1>
+      <p class="intro">
+        I develop case management software for a state health agency at Ignyte Group and study
+        systems and machine learning at UT Austin. Before software, I managed engineering work in
+        aerospace.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#projects">See my projects</a>
-        <a class="btn btn-outline" href="/resume.pdf" target="_blank" rel="noreferrer">Download resume</a>
+      <div class="actions">
+        <a class="button button-solid" href="#projects">See projects</a>
+        <a class="button" href={links.resume} target="_blank" rel="noopener">View resume</a>
+        <a class="button" href={`mailto:${links.email}`}>Email me</a>
       </div>
     </div>
-
-    <div class="hero-media">
-      <img src="/images/personal_photo.jpg" alt="Alex De Luera" width="420" height="420" />
-    </div>
+    <Image
+      class="photo"
+      src={photo}
+      alt="Alex Aronsky"
+      width={256}
+      height={256}
+      densities={[1, 2]}
+      loading="eager"
+      fetchpriority="high"
+    />
   </div>
 </section>
 
+<section class="proof" aria-label="Current work, study and certifications">
+  <ul class="container">
+    {proof.map((item) => (
+      <li>
+        <strong>{item.name}</strong>
+        <span>{item.detail}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
 <style>
-  .hero-inner {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
+  .hero {
+    background: var(--teal);
   }
 
-  .hero-copy {
-    flex: 1.2;
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4.5rem);
   }
 
-  .eyebrow {
-    color: var(--color-primary-dark);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    margin-bottom: 0.75rem;
+  .role {
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 
   h1 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    line-height: 1.15;
-    margin-bottom: 1.25rem;
+    margin-block: 0.9rem 1.25rem;
+    font-size: clamp(2.1rem, 5vw, 3.35rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
 
-  .highlight {
-    color: var(--color-primary);
+  h1 span {
+    white-space: nowrap;
   }
 
-  .lede {
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    max-width: 34rem;
-    margin-bottom: 1.75rem;
+  .intro {
+    max-width: 38rem;
+    font-size: 1.125rem;
   }
 
-  .cta-row {
+  .actions {
     display: flex;
-    gap: 1rem;
     flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
   }
 
-  .hero-media {
-    flex: 1;
-    display: flex;
-    justify-content: center;
+  .photo {
+    width: clamp(9rem, 22vw, 16rem);
+    height: auto;
+    border-radius: 0.3rem;
   }
 
-  .hero-media img {
-    width: 100%;
-    max-width: 22rem;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
+  .proof {
+    background: var(--teal-pale);
   }
 
-  @media (max-width: 720px) {
-    .hero-inner {
-      flex-direction: column-reverse;
-      text-align: center;
+  .proof ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 2.5rem;
+    padding-block: 1.5rem;
+  }
+
+  .proof strong,
+  .proof span {
+    display: block;
+  }
+
+  .proof strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .proof span {
+    font-size: 0.975rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 44rem) {
+    .inner {
+      grid-template-columns: 1fr;
     }
 
-    .lede {
-      margin-left: auto;
-      margin-right: auto;
+    .photo {
+      grid-row: 1;
+      width: 7rem;
     }
 
-    .cta-row {
-      justify-content: center;
+    .proof ul {
+      grid-template-columns: 1fr;
     }
   }
 </style>

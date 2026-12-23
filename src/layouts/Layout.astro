@@ -1,6 +1,5 @@
 ---
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
@@ -9,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = "Alex De Luera | Software Engineer",
-  description = "Alex De Luera — mechanical engineer turned software developer, currently a CS student at the University of Florida. Explore my projects, skills, and background.",
+  title = "Alex Aronsky | Software Engineer",
+  description = "Alex Aronsky is a software engineer and M.S. Computer Science candidate at UT Austin who builds software for complex, high-accountability systems.",
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -21,10 +20,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4ac8bc" />
     <link rel="canonical" href={canonicalURL} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <Font cssVariable="--font-roboto" preload />
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website" />
@@ -36,12 +37,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
 
     <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/aa-180.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/aa-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/aa-96.png" />
   </head>
   <body>
-    <Nav />
     <slot />
-    <Footer />
   </body>
 </html>

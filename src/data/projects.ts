@@ -1,36 +1,27 @@
+export const gatormind = {
+  code: "https://github.com/alexaronsky/GatorMind",
+  video: "https://youtu.be/AU7kBfr05Ek",
+  stack: "React 18, FastAPI, MongoDB Atlas, ONNX Runtime, scikit-learn",
+};
+
 export interface Project {
   title: string;
   description: string;
-  image: string;
-  tags: string[];
-  links: { label: string; href: string }[];
-  status?: "in-progress";
+  stack: string;
+  code: string;
 }
 
 export const projects: Project[] = [
   {
-    title: "Hangman Game",
-    description:
-      "A C# hangman game that challenges players to guess a hidden character name from Lost, revealing letters while limiting incorrect guesses.",
-    image: "/images/hangman_image.jpg",
-    tags: ["C#"],
-    links: [{ label: "View details", href: "/projects/hangman" }],
+    title: "StudyTracker",
+    description: "A full-stack study planner with timed sessions and progress tracking, built with a team.",
+    stack: "React, Node.js, Express, MongoDB",
+    code: "https://github.com/alexaronsky/StudyTracker",
   },
   {
     title: "Minesweeper",
-    description:
-      "A strategic C++ and SFML game where players uncover grid squares while avoiding hidden mines, guided by numerical proximity clues.",
-    image: "/images/Minesweeper_Cover.png",
-    tags: ["C++", "SFML"],
-    links: [{ label: "View on GitHub", href: "https://github.com/alexdeluera/Minesweeper" }],
-  },
-  {
-    title: "Pantry Helper",
-    description:
-      "A C# tool that streamlines meal planning by turning existing ingredients into recipe ideas and generating mindful grocery lists.",
-    image: "/images/pantry_image.jpg",
-    tags: ["C#"],
-    links: [],
-    status: "in-progress",
+    description: "Minesweeper in C++ and SFML, from grid logic to rendering.",
+    stack: "C++, SFML",
+    code: "https://github.com/alexaronsky/Minesweeper",
   },
 ];

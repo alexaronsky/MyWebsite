@@ -1,0 +1,97 @@
+---
+import ClusterFlow from "./ClusterFlow.astro";
+import DataFlow from "./DataFlow.astro";
+import { gatormind } from "../data/projects";
+---
+
+<section id="projects" class="section container">
+  <h2>GatorMind: see how a neural network groups images, layer by layer</h2>
+  <p class="summary">
+    An interactive dashboard that traces 5,000 face images through three layers of a neural network.
+    Team Lead and Project Manager, UF capstone, 2026.
+  </p>
+
+  <ClusterFlow />
+
+  <div class="details">
+    <div>
+      <h3>What I did</h3>
+      <ul>
+        <li>Led a five-person team to 28 delivered specs, managing deadlines, weekly advisor meetings, and one-on-ones.</li>
+        <li>Built the landing, sign-in, team, and file upload pages in React and contributed to early solution design.</li>
+        <li>Moved the local development database to MongoDB Atlas, keeping the team's test data and profiles in sync.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What teammates built</h3>
+      <p>The main dashboard, FastAPI endpoints, data pipeline and sign-in logic.</p>
+      <h3>Stack</h3>
+      <p>{gatormind.stack}</p>
+      <div class="actions">
+        <a class="button" href={gatormind.code}>View the code</a>
+        <a class="button" href={gatormind.video}>Watch the presentation</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="flow-title">How data moves through it</h3>
+  <DataFlow />
+</section>
+
+<style>
+  h2 {
+    max-width: 22em;
+    font-size: clamp(1.8rem, 4.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .summary {
+    max-width: 42rem;
+    margin-block: 1rem 2.25rem;
+    font-size: 1.125rem;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 2rem clamp(2rem, 6vw, 4.5rem);
+    margin-top: 3rem;
+  }
+
+  .details p {
+    margin-block: 0.35rem 1.25rem;
+  }
+
+  li {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--teal);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .flow-title {
+    margin-block: 3rem 1rem;
+  }
+
+  @media (max-width: 44rem) {
+    .details {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

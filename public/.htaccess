@@ -1,6 +1,9 @@
 # Enable URL rewriting
 RewriteEngine On
 
+# Pages removed in the single-page redesign
+RewriteRule ^(about|projects/hangman)/?$ https://www.alexaronsky.com/ [R=301,L]
+
 #Stop the "?i=1" indexing in the URL
 RewriteCond %{QUERY_STRING} ^(.*)i=[^&]+(.*)$ [NC]
 RewriteRule ^(.*)$ /$1?%1%2 [R=301,L]

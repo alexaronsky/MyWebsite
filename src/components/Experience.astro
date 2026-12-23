@@ -1,0 +1,65 @@
+---
+import { experience } from "../data/profile";
+---
+
+<section id="experience" class="section container">
+  <h2>Experience</h2>
+  <ol>
+    {experience.map((job) => (
+      <li>
+        <p class="dates">{job.dates}</p>
+        <div>
+          <h3>{job.title}</h3>
+          <p>{job.company}</p>
+          {job.points.length > 0 && (
+            <ul>
+              {job.points.map((point) => <li>{point}</li>)}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  ol {
+    margin-top: 1.75rem;
+  }
+
+  ol > li {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 44rem);
+    gap: 0.25rem 2rem;
+  }
+
+  ol > li + li {
+    margin-top: 2.25rem;
+  }
+
+  .dates {
+    color: var(--ink-soft);
+  }
+
+  ul li {
+    position: relative;
+    margin-top: 0.5rem;
+    padding-left: 1.1rem;
+  }
+
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--teal);
+  }
+
+  @media (max-width: 44rem) {
+    ol > li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
